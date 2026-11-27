@@ -1,11 +1,10 @@
 #include <vector>
 #include <iostream>
-
-int main(){
-    std::cout<<"number"<<std::endl;
-    int n;
-    std::cin>>n;
-    std::vector<int> catalan;
+#include <fstream>
+#include <string>
+#include <cstdlib>
+std::vector<unsigned long> catalan_numbers(int n){
+    std::vector<unsigned long> catalan;
     catalan.push_back(1);
     for(int i=1;i<n;i++){
         int tmp=0;
@@ -14,7 +13,32 @@ int main(){
         }
         catalan.push_back(tmp);
     }
-    for(int g=0; g<catalan.size();g++){
-        std::cout<<catalan[g]<<std::endl;
+    return catalan;
+}
+
+int main(){
+    std::ifstream infile;
+    infile.open("expressions.txt");
+    if(!infile.is_open()){
+        std::cout<<"wrong openning file"<<std::endl;
+        return EXIT_FAILURE;
+    }
+    std::string ex;
+    std::vector<std::string> exv;
+    std::vector<int> catan_int;
+    int tmp=0;
+    while(infile>>ex){
+        exv.push_back(ex);
+        for(int i=0;i<ex.size();i++){
+            if (ex[i] == '+' || ex[i] == '-' || ex[i] == '*' || ex[i] == '/') {
+                tmp++;
+        }
+    }           catan_int.push_back(tmp);
+                tmp=0;
+        }
+    std::vector<unsigned long> catalan;
+    catalan= catalan_numbers(10);
+    for(int g=0; g<catan_int.size();g++){
+        std::cout<<exv[g]<<"  "<<catalan[catan_int[g]]<<std::endl;
     }
 }
